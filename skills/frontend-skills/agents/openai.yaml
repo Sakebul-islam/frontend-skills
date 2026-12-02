@@ -1,0 +1,7 @@
+interface:
+  display_name: "Frontend Skills"
+  short_description: "Pick the right HTML or Next.js template skill"
+  icon_small: "./assets/icon-small.svg"
+  icon_large: "./assets/icon-large.svg"
+  brand_color: "#E8502D"
+  default_prompt: "Use $frontend-skills to start a new website template."

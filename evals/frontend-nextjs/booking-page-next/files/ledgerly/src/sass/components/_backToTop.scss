@@ -1,0 +1,53 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/extend" as *;
+@use "../abstracts/mixins" as *;
+
+/*-----------------------------------------------------
+  BackToTop CSS (house markup: .progress-wrap > svg.progress-circle > path)
+  The ring fills with scroll progress; driven by initBackToTop() in main.js.
+-----------------------------------------------------*/
+.progress-wrap {
+  @extend %d-block;
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  height: 48px;
+  width: 48px;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 99;
+  opacity: 0;
+  visibility: hidden;
+  background-color: var(--surface-color);
+  box-shadow: var(--shadow-md);
+  @include transform(translateY(12px));
+  transition: opacity 0.24s var(--ease-out), transform 0.24s var(--ease-out), visibility 0.24s;
+
+  // Arrow drawn with a mask, so it works with any icon set (no icon font needed)
+  &::after {
+    @extend %p-absolute, %d-block;
+    content: "";
+    inset: 0;
+    margin: auto;
+    width: 18px;
+    height: 18px;
+    z-index: 1;
+    background-color: var(--text-color);
+    $arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M6 11l6-6 6 6'/%3E%3C/svg%3E");
+    -webkit-mask: $arrow center / contain no-repeat;
+    mask: $arrow center / contain no-repeat;
+  }
+
+  svg.progress-circle path {
+    fill: none;
+    stroke: var(--accent-color);
+    stroke-width: 4;
+    box-sizing: border-box;
+  }
+
+  &.active-progress {
+    opacity: 1;
+    visibility: visible;
+    @include transform(translateY(0));
+  }
+}

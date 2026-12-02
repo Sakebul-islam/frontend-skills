@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1100" viewBox="0 0 1320 1100">
+<rect width="1320" height="1100" fill="#e9eae1"/>
+<rect x="80" y="80" width="1160" height="940" rx="24" fill="#fcfcf8" stroke="#161a17" stroke-opacity=".08"/>
+<text x="152" y="166" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#161a17">March reconciliation</text>
+<text x="152" y="206" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#687069">Business checking ••4821 · Harbor Street Bakery LLC</text>
+<rect x="944" y="134" width="224" height="48" rx="10" fill="#1e6b50"/><text x="1056" y="165" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#ffffff">Close March</text>
+<text x="152" y="264" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#687069">Date</text>
+<text x="300" y="264" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#687069">Payee</text>
+<text x="680" y="264" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#687069">Category</text>
+<text x="1010" y="264" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#687069">Amount</text>
+<text x="1150" y="264" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#687069">Matched</text>
+<line x1="120" y1="282" x2="1200" y2="282" stroke="#161a17" stroke-opacity=".14"/>
+<line x1="120" y1="352" x2="1200" y2="352" stroke="#161a17" stroke-opacity=".08"/>
+<text x="152" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#687069">Mar 03</text>
+<text x="300" y="324" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#161a17">Harbor Coffee Roasters</text>
+<rect x="680" y="300" width="136" height="34" rx="6" fill="#e9eae1"/><text x="694" y="324" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#4b524c">Inventory</text>
+<text x="1010" y="324" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#161a17">−1,284.00</text>
+<circle cx="1150" cy="316" r="13" fill="#1e6b50"/><path d="M1144 316l4 4 8-8" stroke="#fcfcf8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="120" y1="424" x2="1200" y2="424" stroke="#161a17" stroke-opacity=".08"/>
+<text x="152" y="396" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#687069">Mar 05</text>
+<text x="300" y="396" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#161a17">Stripe payout</text>
+<rect x="680" y="372" width="88" height="34" rx="6" fill="#e9eae1"/><text x="694" y="396" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#4b524c">Sales</text>
+<text x="1010" y="396" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#185a43">+6,420.75</text>
+<circle cx="1150" cy="388" r="13" fill="#1e6b50"/><path d="M1144 388l4 4 8-8" stroke="#fcfcf8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="120" y1="496" x2="1200" y2="496" stroke="#161a17" stroke-opacity=".08"/>
+<text x="152" y="468" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#687069">Mar 08</text>
+<text x="300" y="468" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#161a17">Portland Gas &amp; Electric</text>
+<rect x="680" y="444" width="136" height="34" rx="6" fill="#e9eae1"/><text x="694" y="468" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#4b524c">Utilities</text>
+<text x="1010" y="468" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#161a17">−312.48</text>
+<circle cx="1150" cy="460" r="13" fill="#1e6b50"/><path d="M1144 460l4 4 8-8" stroke="#fcfcf8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="120" y1="568" x2="1200" y2="568" stroke="#161a17" stroke-opacity=".08"/>
+<text x="152" y="540" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#687069">Mar 11</text>
+<text x="300" y="540" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#161a17">Northside Print Co.</text>
+<rect x="680" y="516" width="136" height="34" rx="6" fill="#e9eae1"/><text x="694" y="540" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#4b524c">Marketing</text>
+<text x="1010" y="540" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#161a17">−540.00</text>
+<circle cx="1150" cy="532" r="13" fill="#1e6b50"/><path d="M1144 532l4 4 8-8" stroke="#fcfcf8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="120" y1="640" x2="1200" y2="640" stroke="#161a17" stroke-opacity=".08"/>
+<text x="152" y="612" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#687069">Mar 14</text>
+<text x="300" y="612" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#161a17">Stripe payout</text>
+<rect x="680" y="588" width="88" height="34" rx="6" fill="#e9eae1"/><text x="694" y="612" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#4b524c">Sales</text>
+<text x="1010" y="612" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#185a43">+5,986.20</text>
+<circle cx="1150" cy="604" r="13" fill="#1e6b50"/><path d="M1144 604l4 4 8-8" stroke="#fcfcf8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="120" y1="712" x2="1200" y2="712" stroke="#161a17" stroke-opacity=".08"/>
+<text x="152" y="684" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#687069">Mar 19</text>
+<text x="300" y="684" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#161a17">Gusto payroll</text>
+<rect x="680" y="660" width="112" height="34" rx="6" fill="#e9eae1"/><text x="694" y="684" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#4b524c">Payroll</text>
+<text x="1010" y="684" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#161a17">−9,812.33</text>
+<circle cx="1150" cy="676" r="13" fill="#1e6b50"/><path d="M1144 676l4 4 8-8" stroke="#fcfcf8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="120" y1="784" x2="1200" y2="784" stroke="#161a17" stroke-opacity=".08"/>
+<text x="152" y="756" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#687069">Mar 27</text>
+<text x="300" y="756" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#161a17">Cedar &amp; Pine Leasing</text>
+<rect x="680" y="732" width="76" height="34" rx="6" fill="#e9eae1"/><text x="694" y="756" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#4b524c">Rent</text>
+<text x="1010" y="756" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#161a17">−3,150.00</text>
+<circle cx="1150" cy="748" r="13" fill="#1e6b50"/><path d="M1144 748l4 4 8-8" stroke="#fcfcf8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="152" y="882" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#4b524c">7 of 7 transactions matched to receipts</text>
+<text x="152" y="940" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#161a17">Closing balance</text>
+<text x="1010" y="940" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="30" fill="#161a17">$48,214.60</text>
+<line x1="800" y1="956" x2="1010" y2="956" stroke="#161a17" stroke-width="1.5"/>
+<line x1="800" y1="962" x2="1010" y2="962" stroke="#161a17" stroke-width="1.5"/>
+</svg>

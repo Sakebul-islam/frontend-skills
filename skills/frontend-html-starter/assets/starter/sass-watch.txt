@@ -1,0 +1,5 @@
+cd assets
+sass --watch sass/style.scss:css/style.css
+
+(or, with the local dev dependency installed by npm:)
+npm run watch

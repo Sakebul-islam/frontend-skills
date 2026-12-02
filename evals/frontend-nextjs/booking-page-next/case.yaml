@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: booking-page-next
+expected_outcome: |
+  A /bookkeeping/book route with metadata, a react-hook-form form (mode onTouched, noValidate)
+  using the custom Select for company size and time and the custom DatePicker (weekends
+  disabled, today to +30) through Controller — no native select or type=date — copy and
+  options in a typed content file, toast feedback, a navigation link, and lint + build passing.
+context:
+  scaffold_script: place-files.sh

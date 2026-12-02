@@ -1,0 +1,7 @@
+interface:
+  display_name: "Frontend Next.js Starter"
+  short_description: "Scaffold a Next.js template with create-next-app and the house starter"
+  icon_small: "./assets/icon-small.svg"
+  icon_large: "./assets/icon-large.svg"
+  brand_color: "#E8502D"
+  default_prompt: "Use $frontend-nextjs-starter to create a new Next.js template project."

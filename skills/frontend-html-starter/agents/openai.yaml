@@ -1,0 +1,7 @@
+interface:
+  display_name: "Frontend HTML Starter"
+  short_description: "Scaffold an animated HTML + SCSS template with the latest packages"
+  icon_small: "./assets/icon-small.svg"
+  icon_large: "./assets/icon-large.svg"
+  brand_color: "#E8502D"
+  default_prompt: "Use $frontend-html-starter to create a new HTML template project."

@@ -1,0 +1,423 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/extend" as *;
+@use "../abstracts/mixins" as *;
+
+/*-----------------------------------------------------
+  Button library — the house button mechanisms, rebuilt on tokens.
+  Learned from dinevo, zyntrix, boostly, feux, nicholls, orvio, saaslyn; gradients, glows,
+  pulse loops and skew morphs removed; every effect animates transform/opacity and
+  reverses on leave; every button has a :focus-visible state.
+  Pick 2–3 per template (one primary style, one secondary, one link) and DELETE the rest
+  before release. Markup for each is in frontend-html → references/buttons.md.
+
+  .btn-roll          label rolls up, copy rolls in from below           (dinevo .common-btn)
+  .btn-pill          label pill + icon circle, colours invert            (boostly .button-v1, orvio .orvio-btn)
+  .btn-swap          icon circles trade sides around the label          (dinevo .submit-btn)
+  .btn-trio          circle + pill + circle group, circles trade places (feux .t-btn-group, nicholls __group)
+  .btn-rise          arched fill rises from the bottom                  (dinevo .common-button-two…five)
+  .btn-wipe          flat fill wipes in from the left (.from-center, .split)  (zyntrix -seven, nicholls .button-v2)
+  .btn-circle        round CTA, fill grows from the cursor entry point  (nicholls __circle-move, boostly .button-v3) — JS
+  [data-magnetic]    wrapper: child .magnetic-item follows the cursor    (feux .btn-move, boostly tw-hover) — JS
+  .text-link.draw    underline draws in from the left, retracts to the right (feux .t-btn-normal)
+  .arrow-tilt        modifier: arrow rests at -45deg, straightens on hover    (feux .t-btn-link)
+-----------------------------------------------------*/
+
+// Shared focus ring for every library button
+.btn-roll,
+.btn-pill,
+.btn-swap,
+.btn-trio > *,
+.btn-rise,
+.btn-wipe,
+.btn-circle {
+  &:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 1. Text roll
+// <a class="btn-roll" href="#"><span class="btn-label" data-text="Book a table">Book a table</span></a>
+// ---------------------------------------------------------------------------
+.btn-roll {
+  @extend %d-inline-flex, %item-center, %justify-center, %p-relative, %of-hidden;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: var(--btn-radius);
+  background-color: var(--accent-color);
+  color: var(--on-accent-color);
+  font-weight: 500;
+  line-height: 1;
+
+  .btn-label {
+    @extend %d-inline-block, %p-relative;
+    transition: transform 0.45s var(--ease-out);
+    &::after {
+      @extend %p-absolute;
+      content: attr(data-text);
+      left: 0;
+      top: 100%;
+      width: 100%;
+      padding-top: 12px; // gap so both labels are never visible together
+    }
+  }
+  @include hover {
+    .btn-label {
+      @include transform(translateY(calc(-100% - 12px)));
+    }
+  }
+  &.v2 {
+    background-color: transparent;
+    color: var(--text-color);
+    border: 1px solid var(--line-color-strong);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 2. Pill + icon circle (colour invert)
+// <a class="btn-pill" href="#"><span class="btn-label">About us</span><span class="btn-icon-circle">ICON</span></a>
+// ---------------------------------------------------------------------------
+.btn-pill {
+  @extend %d-inline-flex, %item-center;
+  gap: 16px;
+  padding: 6px 6px 6px 24px;
+  border-radius: 100px;
+  border: 1px solid var(--line-color-strong);
+  color: var(--text-color);
+  font-weight: 500;
+  transition: $transition-3;
+
+  .btn-icon-circle {
+    @extend %d-grid, %place-center, %shrink-0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--text-color);
+    color: var(--background-color);
+    transition: $transition-3;
+  }
+  @include hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--on-accent-color);
+    .btn-icon-circle {
+      background-color: var(--on-accent-color);
+      color: var(--accent-color);
+    }
+  }
+  &:active {
+    @include transform(scale(0.97));
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 3. Swap: icon circles trade sides around the label (width animation is intended here)
+// <a class="btn-swap" href="#">
+//   <span class="swap-icon swap-icon-left">ICON</span><span class="swap-label">Contact us</span><span class="swap-icon swap-icon-right">ICON</span>
+// </a>
+// ---------------------------------------------------------------------------
+.btn-swap {
+  --swap-size: 48px;
+  @extend %d-inline-flex, %item-center;
+  color: var(--text-color);
+  font-weight: 500;
+
+  .swap-label {
+    @extend %d-flex, %item-center;
+    height: var(--swap-size);
+    padding: 0 24px;
+    border-radius: 100px;
+    border: 1px solid var(--line-color-strong);
+    transition: $transition-3;
+  }
+  .swap-icon {
+    @extend %d-flex, %item-center, %justify-center, %of-hidden, %shrink-0;
+    height: var(--swap-size);
+    border-radius: 50%;
+    background-color: var(--text-color);
+    color: var(--background-color);
+    transition: width 0.4s var(--ease-out), opacity 0.4s var(--ease-out), background-color 0.3s var(--ease-out);
+  }
+  .swap-icon-left {
+    width: 0;
+    opacity: 0;
+  }
+  .swap-icon-right {
+    width: var(--swap-size);
+  }
+  @include hover {
+    .swap-label {
+      background-color: var(--accent-color);
+      border-color: var(--accent-color);
+      color: var(--on-accent-color);
+    }
+    .swap-icon-left {
+      width: var(--swap-size);
+      opacity: 1;
+      background-color: var(--accent-color);
+      color: var(--on-accent-color);
+    }
+    .swap-icon-right {
+      width: 0;
+      opacity: 0;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 4. Trio: circle + pill + circle (circles trade places)
+// <div class="btn-trio">
+//   <a class="trio-circle" href="#" tabindex="-1" aria-hidden="true">ICON</a>
+//   <a class="trio-pill" href="#">Let's talk</a>
+//   <a class="trio-circle" href="#" tabindex="-1" aria-hidden="true">ICON</a>
+// </div>
+// ---------------------------------------------------------------------------
+.btn-trio {
+  --trio-size: 48px;
+  @extend %d-inline-flex, %item-center;
+
+  > * {
+    transition: transform 0.35s var(--ease-out), margin 0.35s var(--ease-out), background-color 0.3s var(--ease-out);
+  }
+  .trio-circle {
+    @extend %d-flex, %item-center, %justify-center, %shrink-0;
+    width: var(--trio-size);
+    height: var(--trio-size);
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    color: var(--on-accent-color);
+    position: relative;
+    z-index: 0;
+  }
+  .trio-pill {
+    @extend %d-inline-flex, %item-center, %p-relative;
+    z-index: 1;
+    height: var(--trio-size);
+    padding: 0 24px;
+    border-radius: 100px;
+    background-color: var(--accent-color);
+    color: var(--on-accent-color);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  > :first-child {
+    @include transform(scale(0.5));
+    margin-right: calc(var(--trio-size) * -1);
+  }
+  @include hover {
+    > :first-child {
+      @include transform(scale(1));
+      margin-right: 0;
+    }
+    > :last-child {
+      @include transform(scale(0.5));
+      margin-left: calc(var(--trio-size) * -1);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 5. Rise: arched fill rises from the bottom, ends flat
+// <a class="btn-rise" href="#"><span class="btn-text">View menu</span></a>
+// ---------------------------------------------------------------------------
+.btn-rise {
+  @extend %d-inline-flex, %item-center, %justify-center, %p-relative, %of-hidden;
+  isolation: isolate;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: var(--btn-radius);
+  border: 1px solid var(--text-color);
+  color: var(--text-color);
+  font-weight: 500;
+  transition: color 0.5s var(--ease-out);
+
+  &::before {
+    @extend %p-absolute;
+    content: "";
+    inset: 0;
+    z-index: -1;
+    background-color: var(--text-color);
+    border-top-left-radius: 100%;
+    border-top-right-radius: 100%;
+    transform-origin: bottom center;
+    @include transform(scaleY(0));
+    transition: transform 0.5s var(--ease-out);
+  }
+  @include hover {
+    color: var(--background-color);
+    &::before {
+      @include transform(scaleY(2));
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 6. Wipe: flat fill wipes in (default from left; .from-center; .split = halves meet)
+// <a class="btn-wipe" href="#"><span class="btn-text">Start a project</span></a>
+// ---------------------------------------------------------------------------
+.btn-wipe {
+  @extend %d-inline-flex, %item-center, %justify-center, %p-relative, %of-hidden;
+  isolation: isolate;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: var(--btn-radius);
+  border: 1px solid var(--accent-color);
+  color: var(--accent-ink-color);
+  font-weight: 500;
+  transition: color 0.35s var(--ease-out);
+
+  &::before,
+  &::after {
+    @extend %p-absolute;
+    content: "";
+    z-index: -1;
+    background-color: var(--accent-color);
+    transition: transform 0.45s var(--ease-out);
+  }
+  &::before {
+    inset: 0;
+    transform-origin: right center;
+    @include transform(scaleX(0));
+  }
+  &::after {
+    display: none;
+  }
+  @include hover {
+    color: var(--on-accent-color);
+    &::before {
+      transform-origin: left center;
+      @include transform(scaleX(1));
+    }
+  }
+  &.from-center::before {
+    transform-origin: center;
+  }
+
+  // two halves slide in from opposite sides
+  &.split {
+    &::before,
+    &::after {
+      display: block;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      transform-origin: initial;
+    }
+    &::before {
+      top: 0;
+      @include transform(translateX(-101%));
+    }
+    &::after {
+      bottom: 0;
+      @include transform(translateX(101%));
+    }
+    @include hover {
+      &::before,
+      &::after {
+        @include transform(translateX(0));
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 7. Circle CTA with fill from the cursor entry point (JS: initButtonEffects)
+// <a class="btn-circle" href="#">Let's talk <span class="btn-dot" aria-hidden="true"></span></a>
+// ---------------------------------------------------------------------------
+.btn-circle {
+  --circle-size: 176px;
+  @extend %d-inline-flex, %flex-col, %item-center, %justify-center, %p-relative, %of-hidden;
+  isolation: isolate;
+  gap: 8px;
+  width: var(--circle-size);
+  height: var(--circle-size);
+  border-radius: 50%;
+  border: 1px solid var(--line-color-strong);
+  color: var(--text-color);
+  font-weight: 500;
+  text-align: center;
+  transition: color 0.4s var(--ease-out);
+
+  .btn-dot {
+    @extend %p-absolute;
+    left: 50%;
+    top: 100%;
+    width: 250%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    z-index: -1;
+    pointer-events: none;
+    @include transform(translate(-50%, -50%) scale(0));
+    transition: transform 0.6s var(--ease-out);
+  }
+  @include hover {
+    color: var(--on-accent-color);
+    .btn-dot {
+      @include transform(translate(-50%, -50%) scale(1));
+    }
+  }
+  @include breakpoint(max-md) {
+    --circle-size: 136px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 8. Magnetic wrapper (JS: initButtonEffects; pointer:fine + no reduced motion only)
+// <div data-magnetic="0.25"><a class="btn-circle magnetic-item" href="#">…</a></div>
+// ---------------------------------------------------------------------------
+[data-magnetic] {
+  @extend %d-inline-block;
+  .magnetic-item {
+    will-change: transform;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 9. Underline draw (add to .text-link)
+// <a class="text-link draw" href="#">Read the story</a>
+// ---------------------------------------------------------------------------
+.text-link.draw {
+  background-image: none;
+  @extend %p-relative;
+  &::after {
+    @extend %p-absolute;
+    content: "";
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform-origin: right center;
+    @include transform(scaleX(0));
+    transition: transform 0.35s var(--ease-out);
+  }
+  @include hover {
+    &::after {
+      transform-origin: left center;
+      @include transform(scaleX(1));
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 10. Arrow tilt modifier (any button whose arrow is an .icon / i / svg)
+// <a class="common-btn arrow-tilt">…<svg class="icon">…</svg></a>
+// ---------------------------------------------------------------------------
+.arrow-tilt {
+  .icon,
+  i,
+  svg {
+    @include transform(rotate(-45deg));
+    transition: transform 0.35s var(--ease-out);
+  }
+  @include hover {
+    .icon,
+    i,
+    svg {
+      @include transform(rotate(0deg));
+    }
+  }
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: picks-stack-for-new-site
+expected_outcome: |
+  The router recognises a new template request, asks whether the user wants HTML (jQuery + SCSS) or Next.js (or picks one with a stated reason), and continues with the matching starter skill and the Bootstrap / icon-set options.

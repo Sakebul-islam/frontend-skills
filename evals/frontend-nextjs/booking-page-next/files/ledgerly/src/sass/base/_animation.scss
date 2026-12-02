@@ -1,0 +1,65 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/extend" as *;
+@use "../abstracts/mixins" as *;
+
+// -----------------------------------------------------------------------------
+// Shared keyframe library. Check here before writing a new @keyframes.
+// House rule (design-direction.md §8): motion reveals or explains and runs once.
+// No infinite floating, pulsing glows or decorative spinning.
+// -----------------------------------------------------------------------------
+
+// Preloader ring only
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Button text roll (house micro-interaction)
+@keyframes UpInitial {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+@keyframes UpEnd {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+// SplitText helpers — masked lines so headings rise from behind a clean edge
+.split-line {
+  overflow: hidden;
+  padding-bottom: 0.08em; // keeps descenders visible inside the mask
+  margin-bottom: -0.08em;
+}
+
+// Elements that JS reveals start hidden only when JS + motion are available,
+// so a page without JS (or with reduced motion) still shows everything.
+.js-motion {
+  .title-animation,
+  .tp-text-revel-anim {
+    opacity: 0;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Reduced motion: every keyframe loop and transition collapses to its end state
+// -----------------------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

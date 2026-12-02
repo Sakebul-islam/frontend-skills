@@ -1,0 +1,56 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/extend" as *;
+@use "../abstracts/mixins" as *;
+
+/*-----------------------------------------------------
+  Video modal — native <dialog> (works with or without Bootstrap)
+  <dialog class="video-dialog" id="globalVideoModal">
+    button.video-dialog__close + .ratio.ratio-16x9 > iframe#globalVideoIFrame
+-----------------------------------------------------*/
+.video-dialog {
+  width: min(960px, calc(100vw - 32px));
+  max-width: none;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--color-black);
+  overflow: visible;
+
+  &::backdrop {
+    background-color: rgba(var(--color-black-rgb), 0.72);
+  }
+
+  &[open] {
+    animation: dialogIn 0.3s var(--ease-out);
+  }
+
+  .ratio {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  &__close {
+    @extend %p-absolute, %d-flex, %item-center, %justify-center;
+    top: -48px;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    color: var(--color-white);
+    font-size: 20px;
+    @include hover {
+      background-color: rgba(var(--color-white-rgb), 0.12);
+    }
+  }
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

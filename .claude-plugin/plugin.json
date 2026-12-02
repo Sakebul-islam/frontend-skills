@@ -1,0 +1,10 @@
+{
+  "name": "frontend-skills",
+  "description": "Skills for animated, multi-demo HTML and Next.js website templates: starters, build rules, button library, documentation, always-latest packages and a no-AI-look design pass",
+  "version": "1.0.0",
+  "author": { "name": "Sakebul Islam", "url": "https://github.com/Sakebul-islam" },
+  "homepage": "https://github.com/Sakebul-islam/frontend-skills",
+  "repository": "https://github.com/Sakebul-islam/frontend-skills",
+  "license": "MIT",
+  "keywords": ["skills", "html", "nextjs", "scss", "gsap", "templates"]
+}

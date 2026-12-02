@@ -1,0 +1,43 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/extend" as *;
+@use "../abstracts/mixins" as *;
+/*
+============================================
+============= Preloader CSS ================
+  Short and quiet: the page background, the logo mark, one thin ring.
+  main.js fades it out ≤ 1s after `load`, then runs runPageAnimations().
+*/
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background-color: var(--background-color);
+  @extend %d-flex, %item-center, %justify-center;
+
+  .spinner-wrap {
+    @extend %p-relative;
+    width: 96px;
+    height: 96px;
+  }
+  .preloader-logo {
+    @extend %p-absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    @include transform(translate(-50%, -50%));
+  }
+  .spinner {
+    @extend %p-absolute;
+    inset: 0;
+    border-radius: 100%;
+    border: 2px solid var(--line-color-strong);
+    border-top-color: var(--accent-color);
+    animation: spin 1.2s infinite linear;
+  }
+}
+
+/*
+============= Preloader CSS END ================
+================================================
+*/

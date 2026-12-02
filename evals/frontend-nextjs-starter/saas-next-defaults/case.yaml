@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: saas-next-defaults
+expected_outcome: |
+  A Next.js App Router project in ./ledgerly created with npx create-next-app@latest, house starter copied in, default options (Bootstrap + Font Awesome Free), demo folder renamed to a Ledgerly concept slug, placeholders filled, and lint, tsc and build all passing.

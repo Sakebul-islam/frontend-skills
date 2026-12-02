@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Documentation for __TEMPLATE_NAME__ – __TEMPLATE_TAGLINE__ HTML Template" />
+    <title>Documentation – __TEMPLATE_NAME__ HTML Template</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/doc.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="doc-header">
+      <div class="doc-container doc-header__inner">
+        <a href="#getting_started" class="doc-logo">
+          <img src="assets/images/logo.svg" alt="__TEMPLATE_NAME__" width="140" height="32" />
+          <span class="doc-logo__label">Documentation</span>
+        </a>
+        <div class="doc-header__right">
+          <label class="visually-hidden" for="docSearch">Search the documentation</label>
+          <input id="docSearch" class="doc-search" type="search" placeholder="Search" autocomplete="off" />
+          <a class="doc-btn" href="__SUPPORT_URL__" target="_blank" rel="noopener noreferrer">Request support</a>
+          <button class="doc-menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="docSidebar">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="doc-container doc-layout">
+      <aside class="doc-sidebar" id="docSidebar">
+        <nav aria-label="Documentation">
+          <ul class="doc-nav">
+            <li>
+              <a href="#getting_started">Getting started</a>
+              <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#requirements">Requirements</a></li>
+                <li><a href="#whats_included">What's included</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#installation">Installation</a>
+              <ul>
+                <li><a href="#folder_structure">Folder structure</a></li>
+                <li><a href="#compile_scss">Compile SCSS</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#template">Template structure</a>
+              <ul>
+                <li><a href="#html_structure">HTML</a></li>
+                <li><a href="#scss_structure">SCSS</a></li>
+                <li><a href="#javascript">JavaScript</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#customize">Customize</a>
+              <ul>
+                <li><a href="#change_colors">Colors</a></li>
+                <li><a href="#change_fonts">Fonts</a></li>
+                <li><a href="#change_logo">Logo and images</a></li>
+                <li><a href="#animations">Animations</a></li>
+              </ul>
+            </li>
+            <li><a href="#sources">Sources and credits</a></li>
+            <li><a href="#support">Support</a></li>
+            <li><a href="#changelog">Changelog</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="doc-main" id="content">
+        <!-- ================= getting started ================= -->
+        <article class="doc-section" id="getting_started">
+          <h1>__TEMPLATE_NAME__ – __TEMPLATE_TAGLINE__ HTML Template</h1>
+          <dl class="doc-meta">
+            <div><dt>Version</dt><dd>1.0.0</dd></div>
+            <div><dt>Created</dt><dd>__CREATED_DATE__</dd></div>
+            <div><dt>Author</dt><dd><a href="__AUTHOR_URL__" target="_blank" rel="noopener noreferrer">__AUTHOR__</a></dd></div>
+          </dl>
+
+          <section id="introduction">
+            <h2>Introduction</h2>
+            <p>__INTRO_PARAGRAPH__</p>
+          </section>
+
+          <section id="requirements">
+            <h2>Requirements</h2>
+            <ul>
+              <li>A code editor (VS Code, WebStorm, Sublime Text)</li>
+              <li>Node.js LTS and npm — only to recompile SCSS; the HTML runs without them</li>
+              <li>A modern browser: latest Chrome, Firefox, Safari or Edge</li>
+            </ul>
+          </section>
+
+          <section id="whats_included">
+            <h2>What's included</h2>
+            <ul>
+              <li><strong>__TEMPLATE_SLUG__/</strong> — __HOME_COUNT__ home pages and __INNER_COUNT__ inner pages, assets and SCSS source</li>
+              <li><strong>documentation/</strong> — this guide</li>
+            </ul>
+          </section>
+        </article>
+
+        <!-- ================= installation ================= -->
+        <article class="doc-section" id="installation">
+          <h2>Installation</h2>
+          <p>Unzip the package and open any <code>.html</code> file in a browser. To edit styles, install the build tools once:</p>
+          <pre class="code-block"><code>cd __TEMPLATE_SLUG__
+npm install
+npm run watch    # recompiles assets/css/style.css on every save
+npm run build    # one-off compile</code></pre>
+
+          <section id="folder_structure">
+            <h3>Folder structure</h3>
+            <pre class="code-block"><code>__TEMPLATE_SLUG__/
+├── index.html, index-2.html …   home pages
+├── about.html, contact.html …   inner pages
+└── assets/
+    ├── css/style.css            compiled theme styles
+    ├── css/plugins.css          vendor styles bundle
+    ├── js/main.js               all theme JavaScript
+    ├── js/vendor/               libraries
+    ├── images/                  images by section
+    └── sass/                    SCSS source</code></pre>
+          </section>
+
+          <section id="compile_scss">
+            <h3>Compile SCSS</h3>
+            <p>Edit files in <code>assets/sass/</code> only — <code>style.css</code> is generated. Run <code>npm run watch</code> while you work.</p>
+          </section>
+        </article>
+
+        <!-- ================= template structure ================= -->
+        <article class="doc-section" id="template">
+          <h2>Template structure</h2>
+          <section id="html_structure">
+            <h3>HTML</h3>
+            <p>Every page follows the same order: preloader, back-to-top button, mobile menu, header, <code>&lt;main&gt;</code> with sections, footer. Each section is wrapped in comments such as <code>&lt;!-- ===== about area start here ===== --&gt;</code>.</p>
+          </section>
+          <section id="scss_structure">
+            <h3>SCSS</h3>
+            <p><code>style.scss</code> loads partials in this order: fonts, normalize, abstracts (variables, mixins, container, extend), base, layout, components, sections, pages, helpers. Each section has its own partial in <code>sass/sections/</code>.</p>
+          </section>
+          <section id="javascript">
+            <h3>JavaScript</h3>
+            <p><code>assets/js/main.js</code> lists every feature in a numbered table of contents at the top. Most animation needs no JavaScript — add a class or data attribute (see <a href="#animations">Animations</a>).</p>
+          </section>
+        </article>
+
+        <!-- ================= customize ================= -->
+        <article class="doc-section" id="customize">
+          <h2>Customize</h2>
+          <section id="change_colors">
+            <h3>Colors</h3>
+            <p>Open <code>assets/sass/abstracts/_variables.scss</code>. Every color is a CSS variable with an <code>-rgb</code> twin; change both, then recompile.</p>
+            <pre class="code-block"><code>--accent-color: #c2562b;
+--accent-color-rgb: 194, 86, 43;</code></pre>
+          </section>
+          <section id="change_fonts">
+            <h3>Fonts</h3>
+            <p>Change the Google Fonts import in <code>assets/sass/fonts/_fonts.scss</code> and the <code>--ff-*</code> variables in <code>_variables.scss</code>.</p>
+          </section>
+          <section id="change_logo">
+            <h3>Logo and images</h3>
+            <p>Replace <code>assets/images/logo.svg</code> (and <code>logo-light.svg</code>) keeping the file names, or update the <code>src</code> in the header and footer. Section images live in <code>assets/images/&lt;section&gt;/</code>.</p>
+            <div class="doc-note"><strong>Note</strong> Images in the live preview are for demonstration only and are not included in the download.</div>
+          </section>
+          <section id="animations">
+            <h3>Animations</h3>
+            <table class="doc-table">
+              <thead><tr><th>Add to an element</th><th>Effect</th></tr></thead>
+              <tbody>
+                <tr><td><code>class="fade-anim"</code></td><td>Fades in on scroll. Options: <code>data-direction</code> (bottom, top, left, right), <code>data-offset</code>, <code>data-duration</code>, <code>data-delay</code></td></tr>
+                <tr><td><code>class="title-animation"</code></td><td>Heading lines rise into view</td></tr>
+                <tr><td><code>class="counter-item"</code></td><td>Counts up to the number it contains</td></tr>
+                <tr><td><code>class="img-frame img-reveal"</code></td><td>Image wipes into view</td></tr>
+              </tbody>
+            </table>
+            <p>Visitors who turn on "reduce motion" in their system settings see the page without animation.</p>
+          </section>
+        </article>
+
+        <!-- ================= sources ================= -->
+        <article class="doc-section" id="sources">
+          <h2>Sources and credits</h2>
+          <ul>
+            <li>__UI_LIBRARIES__ <!-- Bootstrap (if used) and the icon set: Font Awesome Free / Remix Icon / Lucide --></li>
+            <li><a href="https://gsap.com/" target="_blank" rel="noopener noreferrer">GSAP</a></li>
+            <li><a href="https://lenis.darkroom.engineering/" target="_blank" rel="noopener noreferrer">Lenis</a></li>
+            <li><a href="https://swiperjs.com/" target="_blank" rel="noopener noreferrer">Swiper</a></li>
+            <li><a href="https://jquery.com/" target="_blank" rel="noopener noreferrer">jQuery</a></li>
+            <li><a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">Google Fonts</a> — __FONT_NAMES__</li>
+          </ul>
+        </article>
+
+        <!-- ================= support ================= -->
+        <article class="doc-section" id="support">
+          <h2>Support</h2>
+          <p>Questions or problems: <a href="__SUPPORT_URL__" target="_blank" rel="noopener noreferrer">__SUPPORT_URL_LABEL__</a>. We reply within __SUPPORT_RESPONSE_TIME__ on working days.</p>
+        </article>
+
+        <!-- ================= changelog ================= -->
+        <article class="doc-section" id="changelog">
+          <h2>Changelog</h2>
+          <h3>v1.0.0 — __CREATED_DATE__</h3>
+          <ul><li>Initial release</li></ul>
+        </article>
+      </main>
+    </div>
+
+    <footer class="doc-footer">
+      <div class="doc-container">© <span class="current-year"></span> __TEMPLATE_NAME__. All rights reserved.</div>
+    </footer>
+
+    <script src="assets/js/doc.js"></script>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/extend" as *;
+@use "../abstracts/mixins" as *;
+
+//  section padding gap start here
+.section-padding {
+  padding-top: 128px;
+  padding-bottom: 128px;
+
+  @include breakpoint(max-lg) {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+.section-padding-top {
+  padding-top: 128px;
+
+  @include breakpoint(max-lg) {
+    padding-top: 64px;
+  }
+}
+.section-padding-bottom {
+  padding-bottom: 128px;
+
+  @include breakpoint(max-lg) {
+    padding-bottom: 64px;
+  }
+}
+
+//  section padding gap end here
+
+//  section margin gap start here
+.section-margin {
+  margin-top: 128px;
+  margin-bottom: 128px;
+
+  @include breakpoint(max-lg) {
+    margin-top: 64px;
+    margin-bottom: 64px;
+  }
+}
+.section-margin-top {
+  margin-top: 128px;
+
+  @include breakpoint(max-lg) {
+    margin-top: 64px;
+  }
+}
+.section-margin-bottom {
+  margin-bottom: 128px;
+
+  @include breakpoint(max-lg) {
+    margin-bottom: 64px;
+  }
+}
+
+//  section margin gap end here
+
+//  section row-gap start here
+.row-padding {
+  padding-top: 64px;
+  padding-bottom: 64px;
+
+  @include breakpoint(max-lg) {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}
+.row-padding-top {
+  padding-top: 64px;
+
+  @include breakpoint(max-lg) {
+    padding-top: 40px;
+  }
+}
+.row-padding-bottom {
+  padding-bottom: 64px;
+
+  @include breakpoint(max-lg) {
+    padding-bottom: 40px;
+  }
+}
+
+.row-margin {
+  margin-top: 64px;
+  margin-bottom: 64px;
+
+  @include breakpoint(max-lg) {
+    margin-top: 40px;
+    margin-bottom: 40px;
+  }
+}
+.row-margin-top {
+  margin-top: 64px;
+
+  @include breakpoint(max-lg) {
+    margin-top: 40px;
+  }
+}
+.row-margin-bottom {
+  margin-bottom: 64px;
+
+  @include breakpoint(max-lg) {
+    margin-bottom: 40px;
+  }
+}
+//  section row-gap end here

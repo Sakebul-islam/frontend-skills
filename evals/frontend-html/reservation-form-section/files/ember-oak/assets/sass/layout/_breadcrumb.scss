@@ -1,0 +1,63 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/extend" as *;
+@use "../abstracts/mixins" as *;
+
+/*-----------------------------------------------------
+  Breadcrumb (inner pages, right after <header>)
+  <section class="breadcrumb__area" data-background="./assets/images/breadcrumb/breadcrumb-bg.jpg">
+-----------------------------------------------------*/
+.breadcrumb__area {
+  @extend %p-relative;
+  padding-top: 192px;
+  padding-bottom: 96px;
+  background-color: var(--surface-color2);
+  isolation: isolate;
+
+  // keeps text readable when a photo is set through data-background
+  &.background-image::before {
+    @extend %p-absolute;
+    content: "";
+    inset: 0;
+    z-index: -1;
+    background-color: rgba(var(--color-black-rgb), 0.48);
+  }
+  &.background-image {
+    .title,
+    .breadcrumb-item,
+    .breadcrumb-item a,
+    .breadcrumb-item + .breadcrumb-item::before {
+      color: var(--color-white);
+    }
+  }
+
+  @include breakpoint(max-lg) {
+    padding-top: 144px;
+    padding-bottom: 64px;
+  }
+}
+
+.breadcrumb__content {
+  .title {
+    margin-bottom: 16px;
+  }
+  .breadcrumb {
+    margin: 0;
+    gap: 4px;
+    font-size: var(--fs-small);
+  }
+  .breadcrumb-item {
+    color: var(--text-color3);
+    a {
+      color: var(--text-color2);
+      @include hover {
+        color: var(--text-color);
+      }
+    }
+    &.active {
+      color: var(--text-color);
+    }
+    + .breadcrumb-item::before {
+      color: var(--text-color3);
+    }
+  }
+}

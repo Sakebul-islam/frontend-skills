@@ -1,0 +1,170 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/extend" as *;
+@use "../abstracts/mixins" as *;
+
+/*-----------------------------------------------------
+  Header (house markup: header.header-common.header-common__style-one)
+  Quiet navigation: logo, links, one button. "Log in" is a text link.
+  States set by initStickyHeader(): .sticky (pinned, raised) / .transformed (hidden on scroll down)
+-----------------------------------------------------*/
+.header-common {
+  @extend %p-absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  transition: transform 0.4s var(--ease-out), background-color 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out);
+
+  &__wrapper {
+    @extend %d-flex, %item-center, %justify-between;
+    gap: 24px;
+    min-height: 80px;
+  }
+
+  .logo {
+    @extend %d-inline-flex, %item-center;
+    img {
+      height: 32px;
+      width: auto;
+    }
+  }
+
+  // ---------- Desktop nav ----------
+  .mainmenu {
+    > ul {
+      @extend %d-flex, %item-center;
+      gap: 4px;
+      > li {
+        @extend %p-relative;
+        > a {
+          @extend %d-inline-flex, %item-center;
+          gap: 6px;
+          padding: 28px 12px;
+          font-size: 15px;
+          font-weight: 500;
+          color: var(--text-color);
+          .icon,
+          i {
+            font-size: 14px;
+            transition: transform 0.24s var(--ease-out);
+          }
+        }
+        @include hover {
+          > a {
+            color: var(--accent-ink-color);
+            .icon,
+            i {
+              @include transform(rotate(180deg));
+            }
+          }
+        }
+        &.active > a {
+          color: var(--accent-ink-color);
+        }
+      }
+    }
+
+    // Dropdown
+    .submenu {
+      @extend %p-absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      padding: 8px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-color);
+      border: 1px solid var(--line-color);
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      visibility: hidden;
+      @include transform(translateY(8px));
+      transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0.2s;
+      z-index: 9;
+
+      li {
+        @extend %p-relative;
+        a {
+          @extend %d-flex, %item-center, %justify-between;
+          padding: 10px 12px;
+          border-radius: var(--radius-xs);
+          font-size: 15px;
+          color: var(--text-color2);
+          @include hover {
+            background-color: var(--surface-color2);
+            color: var(--text-color);
+          }
+        }
+        // nested flyout
+        &.has-dropdown > .submenu {
+          top: -8px;
+          left: calc(100% + 8px);
+        }
+        &.has-dropdown:hover > .submenu {
+          opacity: 1;
+          visibility: visible;
+          @include transform(translateY(0));
+        }
+      }
+    }
+    li.has-dropdown:hover > .submenu,
+    li.has-dropdown:focus-within > .submenu {
+      opacity: 1;
+      visibility: visible;
+      @include transform(translateY(0));
+    }
+  }
+
+  &__right {
+    @extend %d-flex, %item-center;
+    gap: 16px;
+    .login-link {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-color);
+      @include breakpoint(max-sm) {
+        display: none;
+      }
+    }
+  }
+
+  .header__right-hamburger {
+    @extend %d-inline-flex, %item-center, %justify-center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-color-strong);
+    color: var(--text-color);
+    font-size: 18px;
+  }
+
+  // ---------- Sticky states ----------
+  &.sticky {
+    position: fixed;
+    background-color: rgba(var(--background-color-rgb), 0.96);
+    box-shadow: 0 1px 0 var(--line-color);
+    .header-common__wrapper {
+      min-height: 72px;
+    }
+    .mainmenu > ul > li > a {
+      padding-top: 24px;
+      padding-bottom: 24px;
+    }
+  }
+  &.transformed {
+    position: fixed;
+    @include transform(translateY(-100%));
+  }
+
+  // On dark heroes
+  &.header-light:not(.sticky) {
+    .mainmenu > ul > li > a,
+    .header-common__right .login-link {
+      color: var(--color-white);
+    }
+    .header__right-hamburger {
+      color: var(--color-white);
+      border-color: rgba(var(--color-white-rgb), 0.24);
+    }
+  }
+}

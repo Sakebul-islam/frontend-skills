@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: reservation-form-section
+expected_outcome: |
+  index.html gets a reservation section before the footer, built with the house form system:
+  labelled fields with ids and error slots, the party size and time as custom dropdowns
+  (select.custom-select, the 9+ option disabled), the date as the custom date picker
+  (data-datepicker with Mondays disabled, today to +60 days), form[data-validate] with one
+  status area, a registered section partial, animation hooks, no AI-look styles, and a
+  passing Sass build.
+context:
+  scaffold_script: place-files.sh

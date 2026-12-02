@@ -1,0 +1,292 @@
+@use "sass:map";
+@use "sass:math";
+
+// -----------------------------------------------------------------------------
+// bootstrap-lite — ONLY for projects that chose "no Bootstrap".
+// Re-implements the Bootstrap 5 class names the house markup relies on, so the same
+// HTML works with or without Bootstrap: container, row/col grid + gutters, display and
+// flex utilities, spacing helpers used in markup, ratio, visually-hidden, img-fluid,
+// breadcrumb, form-control/label. Enable it in style.scss (one @use line) and do not
+// load bootstrap.min.css at the same time.
+// Components that need Bootstrap JS are replaced in the starter: video modal = <dialog>,
+// FAQ = <details>, mobile menu = .hamburger-area. Bootstrap Accordion/Tabs/Offcanvas
+// classes are NOT provided — choose Bootstrap if a design needs them.
+// -----------------------------------------------------------------------------
+
+$bl-breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px,
+);
+$bl-containers: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1320px,
+);
+$bl-gutters: (
+  0: 0,
+  1: 4px,
+  2: 8px,
+  3: 16px,
+  4: 24px,
+  5: 48px,
+);
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// ---------- Container ----------
+.container,
+.container-fluid {
+  --bs-gutter-x: 24px;
+  width: 100%;
+  padding-right: calc(var(--bs-gutter-x) * 0.5);
+  padding-left: calc(var(--bs-gutter-x) * 0.5);
+  margin-right: auto;
+  margin-left: auto;
+}
+@each $bp, $width in $bl-containers {
+  @media (min-width: map.get($bl-breakpoints, $bp)) {
+    .container {
+      max-width: $width;
+    }
+  }
+}
+
+// ---------- Grid ----------
+.row {
+  --bs-gutter-x: 24px;
+  --bs-gutter-y: 0;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: calc(-1 * var(--bs-gutter-y));
+  margin-right: calc(-0.5 * var(--bs-gutter-x));
+  margin-left: calc(-0.5 * var(--bs-gutter-x));
+  > * {
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 100%;
+    padding-right: calc(var(--bs-gutter-x) * 0.5);
+    padding-left: calc(var(--bs-gutter-x) * 0.5);
+    margin-top: var(--bs-gutter-y);
+  }
+}
+
+@mixin bl-cols($infix) {
+  .col#{$infix} {
+    flex: 1 0 0%;
+  }
+  .col#{$infix}-auto {
+    flex: 0 0 auto;
+    width: auto;
+  }
+  @for $i from 1 through 12 {
+    .col#{$infix}-#{$i} {
+      flex: 0 0 auto;
+      width: math.percentage(math.div($i, 12));
+    }
+  }
+  @each $key, $size in $bl-gutters {
+    .g#{$infix}-#{$key},
+    .gx#{$infix}-#{$key} {
+      --bs-gutter-x: #{$size};
+    }
+    .g#{$infix}-#{$key},
+    .gy#{$infix}-#{$key} {
+      --bs-gutter-y: #{$size};
+    }
+  }
+}
+
+@mixin bl-utilities($infix) {
+  .d#{$infix}-none {
+    display: none !important;
+  }
+  .d#{$infix}-inline {
+    display: inline !important;
+  }
+  .d#{$infix}-inline-block {
+    display: inline-block !important;
+  }
+  .d#{$infix}-block {
+    display: block !important;
+  }
+  .d#{$infix}-grid {
+    display: grid !important;
+  }
+  .d#{$infix}-flex {
+    display: flex !important;
+  }
+  .d#{$infix}-inline-flex {
+    display: inline-flex !important;
+  }
+  .text#{$infix}-start {
+    text-align: left !important;
+  }
+  .text#{$infix}-center {
+    text-align: center !important;
+  }
+  .text#{$infix}-end {
+    text-align: right !important;
+  }
+  .order#{$infix}-first {
+    order: -1 !important;
+  }
+  .order#{$infix}-last {
+    order: 6 !important;
+  }
+}
+
+@include bl-cols("");
+@include bl-utilities("");
+@each $bp, $min in $bl-breakpoints {
+  @media (min-width: $min) {
+    @include bl-cols("-#{$bp}");
+    @include bl-utilities("-#{$bp}");
+  }
+}
+
+// ---------- Flex helpers used in markup ----------
+.flex-wrap {
+  flex-wrap: wrap !important;
+}
+.flex-column {
+  flex-direction: column !important;
+}
+.align-items-start {
+  align-items: flex-start !important;
+}
+.align-items-center {
+  align-items: center !important;
+}
+.align-items-end {
+  align-items: flex-end !important;
+}
+.justify-content-start {
+  justify-content: flex-start !important;
+}
+.justify-content-center {
+  justify-content: center !important;
+}
+.justify-content-end {
+  justify-content: flex-end !important;
+}
+.justify-content-between {
+  justify-content: space-between !important;
+}
+@each $key, $size in $bl-gutters {
+  .gap-#{$key} {
+    gap: $size !important;
+  }
+}
+
+// ---------- Misc helpers ----------
+.position-relative {
+  position: relative !important;
+}
+.w-100 {
+  width: 100% !important;
+}
+.h-100 {
+  height: 100% !important;
+}
+.mx-auto {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.img-fluid {
+  max-width: 100%;
+  height: auto;
+}
+.list-unstyled {
+  list-style: none;
+  padding-left: 0;
+}
+.overflow-hidden {
+  overflow: hidden !important;
+}
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+// ---------- Ratio ----------
+.ratio {
+  position: relative;
+  width: 100%;
+  &::before {
+    display: block;
+    padding-top: var(--bs-aspect-ratio);
+    content: "";
+  }
+  > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+.ratio-16x9 {
+  --bs-aspect-ratio: 56.25%;
+}
+.ratio-4x3 {
+  --bs-aspect-ratio: 75%;
+}
+.ratio-1x1 {
+  --bs-aspect-ratio: 100%;
+}
+
+// ---------- Breadcrumb ----------
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  margin-bottom: 0;
+  list-style: none;
+}
+.breadcrumb-item + .breadcrumb-item {
+  padding-left: 8px;
+  &::before {
+    float: left;
+    padding-right: 8px;
+    content: "/";
+  }
+}
+
+// ---------- Forms ----------
+.form-label {
+  display: inline-block;
+  margin-bottom: 8px;
+}
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  font: inherit;
+  line-height: 1.5;
+  appearance: none;
+  border-radius: 10px;
+  &:focus {
+    outline: none;
+  }
+}
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+}

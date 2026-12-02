@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Documentation for __TEMPLATE_NAME__ – __TEMPLATE_TAGLINE__ Next.js Template" />
+    <title>Documentation – __TEMPLATE_NAME__ Next.js Template</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/doc.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="doc-header">
+      <div class="doc-container doc-header__inner">
+        <a href="#getting_started" class="doc-logo">
+          <img src="assets/images/logo.svg" alt="__TEMPLATE_NAME__" width="140" height="32" />
+          <span class="doc-logo__label">Documentation</span>
+        </a>
+        <div class="doc-header__right">
+          <label class="visually-hidden" for="docSearch">Search the documentation</label>
+          <input id="docSearch" class="doc-search" type="search" placeholder="Search" autocomplete="off" />
+          <a class="doc-btn" href="__SUPPORT_URL__" target="_blank" rel="noopener noreferrer">Request support</a>
+          <button class="doc-menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="docSidebar">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="doc-container doc-layout">
+      <aside class="doc-sidebar" id="docSidebar">
+        <nav aria-label="Documentation">
+          <ul class="doc-nav">
+            <li>
+              <a href="#getting_started">Getting started</a>
+              <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#requirements">Requirements</a></li>
+                <li><a href="#whats_included">What's included</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#installation">Installation</a>
+              <ul>
+                <li><a href="#scripts">Scripts</a></li>
+                <li><a href="#folder_structure">Folder structure</a></li>
+                <li><a href="#routing">Routing and demos</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#customize">Customize</a>
+              <ul>
+                <li><a href="#change_content">Text and data</a></li>
+                <li><a href="#change_images">Images and logo</a></li>
+                <li><a href="#change_colors">Colors</a></li>
+                <li><a href="#change_fonts">Fonts</a></li>
+                <li><a href="#animations">Animations</a></li>
+                <li><a href="#forms">Forms</a></li>
+                <li><a href="#seo">SEO and metadata</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#deploy">Deploy</a>
+              <ul>
+                <li><a href="#env">Environment variables</a></li>
+                <li><a href="#updates">Updating packages</a></li>
+              </ul>
+            </li>
+            <li><a href="#sources">Sources and credits</a></li>
+            <li><a href="#support">Support</a></li>
+            <li><a href="#changelog">Changelog</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="doc-main" id="content">
+        <!-- ================= getting started ================= -->
+        <article class="doc-section" id="getting_started">
+          <h1>__TEMPLATE_NAME__ – __TEMPLATE_TAGLINE__ Next.js Template</h1>
+          <dl class="doc-meta">
+            <div><dt>Version</dt><dd>1.0.0</dd></div>
+            <div><dt>Created</dt><dd>__CREATED_DATE__</dd></div>
+            <div><dt>Author</dt><dd><a href="__AUTHOR_URL__" target="_blank" rel="noopener noreferrer">__AUTHOR__</a></dd></div>
+          </dl>
+
+          <section id="introduction">
+            <h2>Introduction</h2>
+            <p>__INTRO_PARAGRAPH__</p>
+          </section>
+
+          <section id="requirements">
+            <h2>Requirements</h2>
+            <ul>
+              <li>Node.js LTS (the version Next.js __NEXT_VERSION__ supports) and npm</li>
+              <li>A code editor (VS Code recommended)</li>
+              <li>Basic knowledge of React, TypeScript and SCSS</li>
+            </ul>
+          </section>
+
+          <section id="whats_included">
+            <h2>What's included</h2>
+            <ul>
+              <li><strong>__TEMPLATE_SLUG__/</strong> — the Next.js source: __DEMO_COUNT__ demos, __INNER_COUNT__ inner pages</li>
+              <li><strong>documentation/</strong> — this guide</li>
+            </ul>
+          </section>
+        </article>
+
+        <!-- ================= installation ================= -->
+        <article class="doc-section" id="installation">
+          <h2>Installation</h2>
+          <pre class="code-block"><code>cd __TEMPLATE_SLUG__
+npm install        # installs every dependency listed in package.json
+npm run dev        # http://localhost:3000</code></pre>
+
+          <section id="scripts">
+            <h3>Scripts</h3>
+            <table class="doc-table">
+              <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>npm run dev</code></td><td>Development server with fast refresh</td></tr>
+                <tr><td><code>npm run build</code></td><td>Production build</td></tr>
+                <tr><td><code>npm run start</code></td><td>Serves the production build</td></tr>
+                <tr><td><code>npm run lint</code></td><td>Checks the code with ESLint</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="folder_structure">
+            <h3>Folder structure</h3>
+            <pre class="code-block"><code>src/
+├── app/                 routes — one folder per demo (layout.tsx + page.tsx + inner pages)
+├── components/          common/ (shared) and one folder per demo
+├── content/             all text, links and images used by the sections
+├── types/               TypeScript types for the content files
+├── context/             providers (animation, mobile menu, video modal)
+├── hooks/  lib/  icons/ helpers, utilities and SVG icon components
+├── assets/images/       images (imported, optimized by next/image)
+└── sass/                SCSS source (style.scss + partials)</code></pre>
+          </section>
+
+          <section id="routing">
+            <h3>Routing and demos</h3>
+            <p>Each demo is a folder in <code>src/app/</code> (for example <code>/__DEMO_SLUG__</code>) with its own layout, header and footer. Inner pages live under it (<code>/__DEMO_SLUG__/about</code>). The home page <code>/</code> redirects to the default demo — change it in <code>next.config.ts</code>.</p>
+          </section>
+        </article>
+
+        <!-- ================= customize ================= -->
+        <article class="doc-section" id="customize">
+          <h2>Customize</h2>
+          <section id="change_content">
+            <h3>Text and data</h3>
+            <p>Components never contain hard-coded text. Edit the files in <code>src/content/&lt;demo&gt;/</code>; the shape of each file is described in <code>src/types/</code>. Navigation, footer links and contact details are in <code>src/content/common/navigation.ts</code>.</p>
+          </section>
+          <section id="change_images">
+            <h3>Images and logo</h3>
+            <p>Replace files in <code>src/assets/images/</code> keeping the names, or import a new file in the matching content file. Images are optimized automatically by <code>next/image</code>.</p>
+            <div class="doc-note"><strong>Note</strong> Images in the live preview are for demonstration only and are not included in the download.</div>
+          </section>
+          <section id="change_colors">
+            <h3>Colors</h3>
+            <p>Open <code>src/sass/abstracts/_variables.scss</code>. Every color is a CSS variable with an <code>-rgb</code> twin; each demo can override them under its wrapper class.</p>
+            <pre class="code-block"><code>--accent-color: #c2562b;
+--accent-color-rgb: 194, 86, 43;</code></pre>
+          </section>
+          <section id="change_fonts">
+            <h3>Fonts</h3>
+            <p>Fonts load through <code>next/font</code> in <code>src/app/layout.tsx</code>. Change the import there and point <code>--ff-body</code> / <code>--ff-heading</code> in <code>_variables.scss</code> to the new variable.</p>
+          </section>
+          <section id="animations">
+            <h3>Animations</h3>
+            <table class="doc-table">
+              <thead><tr><th>Add to an element</th><th>Effect</th></tr></thead>
+              <tbody>
+                <tr><td><code>className="fade-anim"</code></td><td>Fades in on scroll. Options: <code>data-direction</code>, <code>data-offset</code>, <code>data-duration</code>, <code>data-delay</code></td></tr>
+                <tr><td><code>className="title-animation"</code></td><td>Heading lines rise into view</td></tr>
+                <tr><td><code>className="counter-item"</code></td><td>Counts up to the number it contains</td></tr>
+                <tr><td><code>className="img-frame img-reveal"</code></td><td>Image wipes into view</td></tr>
+              </tbody>
+            </table>
+            <p>Visitors with "reduce motion" turned on see the page without animation.</p>
+          </section>
+          <section id="forms">
+            <h3>Forms</h3>
+            <p>Forms use react-hook-form with toast messages. They do not send data anywhere yet: replace <code>fakeRequest()</code> in the form component with a call to your API or email service.</p>
+          </section>
+          <section id="seo">
+            <h3>SEO and metadata</h3>
+            <p>Each layout and page exports <code>metadata</code> (title and description). Set your domain in <code>NEXT_PUBLIC_SITE_URL</code> so links in metadata are absolute.</p>
+          </section>
+        </article>
+
+        <!-- ================= deploy ================= -->
+        <article class="doc-section" id="deploy">
+          <h2>Deploy</h2>
+          <p>Run <code>npm run build</code> and deploy to any Node.js host or a platform with Next.js support (for example Vercel).</p>
+          <section id="env">
+            <h3>Environment variables</h3>
+            <pre class="code-block"><code># .env.local
+NEXT_PUBLIC_SITE_URL=https://www.example.com</code></pre>
+          </section>
+          <section id="updates">
+            <h3>Updating packages</h3>
+            <pre class="code-block"><code>npx @next/codemod@canary upgrade latest   # Next.js, React
+npm outdated                                # see what else has a newer version
+npm i &lt;package&gt;@latest                      # update one package</code></pre>
+          </section>
+        </article>
+
+        <!-- ================= sources ================= -->
+        <article class="doc-section" id="sources">
+          <h2>Sources and credits</h2>
+          <ul>
+            <li><a href="https://nextjs.org/" target="_blank" rel="noopener noreferrer">Next.js</a> and <a href="https://react.dev/" target="_blank" rel="noopener noreferrer">React</a></li>
+            <li><a href="https://gsap.com/" target="_blank" rel="noopener noreferrer">GSAP</a>, <a href="https://lenis.darkroom.engineering/" target="_blank" rel="noopener noreferrer">Lenis</a>, <a href="https://swiperjs.com/" target="_blank" rel="noopener noreferrer">Swiper</a></li>
+            <li><a href="https://react-hook-form.com/" target="_blank" rel="noopener noreferrer">React Hook Form</a>, <a href="https://react-hot-toast.com/" target="_blank" rel="noopener noreferrer">React Hot Toast</a></li>
+            <li>__UI_LIBRARIES__ <!-- Bootstrap / React Bootstrap and the icon set, if used --></li>
+            <li><a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">Google Fonts</a> — __FONT_NAMES__</li>
+          </ul>
+        </article>
+
+        <!-- ================= support ================= -->
+        <article class="doc-section" id="support">
+          <h2>Support</h2>
+          <p>Questions or problems: <a href="__SUPPORT_URL__" target="_blank" rel="noopener noreferrer">__SUPPORT_URL_LABEL__</a>. We reply within __SUPPORT_RESPONSE_TIME__ on working days.</p>
+        </article>
+
+        <!-- ================= changelog ================= -->
+        <article class="doc-section" id="changelog">
+          <h2>Changelog</h2>
+          <h3>v1.0.0 — __CREATED_DATE__</h3>
+          <ul><li>Initial release</li></ul>
+        </article>
+      </main>
+    </div>
+
+    <footer class="doc-footer">
+      <div class="doc-container">© <span class="current-year"></span> __TEMPLATE_NAME__. All rights reserved.</div>
+    </footer>
+
+    <script src="assets/js/doc.js"></script>
+  </body>
+</html>

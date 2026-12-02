@@ -1,0 +1,7 @@
+interface:
+  display_name: "Frontend HTML Docs"
+  short_description: "Write documentation, preview landing and item description for an HTML template"
+  icon_small: "./assets/icon-small.svg"
+  icon_large: "./assets/icon-large.svg"
+  brand_color: "#E8502D"
+  default_prompt: "Use $frontend-html-documentation to write the documentation for this template."

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Frontend HTML"
+  short_description: "Build HTML template pages and sections in the house style, no AI look"
+  icon_small: "./assets/icon-small.svg"
+  icon_large: "./assets/icon-large.svg"
+  brand_color: "#E8502D"
+  default_prompt: "Use $frontend-html to build the next section of this template."

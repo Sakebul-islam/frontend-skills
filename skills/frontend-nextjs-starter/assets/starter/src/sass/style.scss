@@ -1,0 +1,70 @@
+/*!
+Template Name: __TEMPLATE_NAME__ – __TEMPLATE_TAGLINE__ Next.js Template
+Template Url: __TEMPLATE_URL__
+Author  : __AUTHOR__
+Author URI: __AUTHOR_URI__
+Developer: __DEVELOPER__
+Description: __DESCRIPTION__
+Version: 1.0.0
+Text Domain: __TEMPLATE_NAME__
+Tags: __TAGS__
+*/
+
+/*--------------------------------------------------------------
+>>> TABLE OF CONTENTS:
+----------------------------------------------------------------
+# Fonts
+# Normalize
+# Configuration
+# Base
+# Layout CSS
+# Components CSS
+# Sections CSS
+# Pages CSS
+# Helper CSS
+--------------------------------------------------------------*/
+
+@charset "UTF-8";
+
+// 1.Fonts Scss (next/font loads the families; this partial only documents it)
+@use "fonts/fonts" as *;
+
+//2.Normalize Scss
+@use "vendors/normalize" as *;
+// @use "vendors/bootstrap-lite" as *;   // ← enable ONLY when the project does NOT use Bootstrap (then remove the bootstrap CSS import in layout.tsx)
+
+// 3.Configuration and helpers
+@use "abstracts/variables" as *;
+@use "abstracts/mixins" as *;
+@use "abstracts/container" as *;
+@use "abstracts/extend" as *;
+
+//4.Base Scss
+@use "base/typography" as *;
+@use "base/common" as *;
+@use "base/animation" as *;
+@use "base/section-gap" as *;
+
+// 5.layout-related Scss
+@use "layout/mobile-menu" as *;
+@use "layout/next-mobile-menu" as *;
+@use "layout/header" as *;
+@use "layout/breadcrumb" as *;
+@use "layout/footer" as *;
+
+// 6.Components Scss
+@use "components/preloader" as *;
+@use "components/button" as *;
+@use "components/buttons-extra" as *;   // button library — keep the 2–3 styles the template uses, delete the rest
+@use "components/backToTop" as *;
+@use "components/section-header" as *;
+@use "components/video-dialog" as *;
+@use "components/form" as *;
+
+// 7.Sections Scss  (one partial per section, in page order)
+@use "sections/hero" as *;
+
+// 8.Pages Scss  (page-only styles, e.g. @use "pages/contact" as *;)
+
+// 9.Helpers Scss
+@use "base/helpers" as *;

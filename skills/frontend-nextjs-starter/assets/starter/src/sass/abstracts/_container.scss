@@ -1,0 +1,43 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.container-xxl,
+.container-xl,
+.container-lg,
+.container-md,
+.container-sm,
+.container {
+  @include breakpoint(xxl) {
+    max-width: calc(var(--container) + var(--container-gutters));
+    padding-left: var(--container-padding-left);
+    padding-right: var(--container-padding-right);
+  }
+  &.container-small {
+    @include breakpoint(xxl) {
+      max-width: calc(var(--container-small) + var(--container-gutters));
+      padding-left: var(--container-padding-left);
+      padding-right: var(--container-padding-right);
+    }
+  }
+  &.medium-container {
+    @include breakpoint(xxl) {
+      max-width: calc(var(--medium-container) + var(--container-gutters));
+      padding-left: var(--container-padding-left);
+      padding-right: var(--container-padding-right);
+    }
+  }
+  &.large-container {
+    @include breakpoint(xxl) {
+      max-width: calc(var(--large-container) + var(--container-gutters));
+      padding-left: var(--container-padding-left);
+      padding-right: var(--container-padding-right);
+    }
+  }
+  &.extra-large-container {
+    @include breakpoint(xxl) {
+      max-width: calc(var(--extra-large-container) + var(--container-gutters));
+      padding-left: var(--container-padding-left);
+      padding-right: var(--container-padding-right);
+    }
+  }
+}

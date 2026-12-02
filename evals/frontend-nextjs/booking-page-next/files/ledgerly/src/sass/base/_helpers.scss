@@ -1,0 +1,44 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/extend" as *;
+@use "../abstracts/mixins" as *;
+
+// -----------------------------------------------------------------------------
+// This file contains CSS helper classes.
+// -----------------------------------------------------------------------------
+
+.linear {
+  transition-timing-function: linear !important;
+  -webkit-transition-timing-function: linear !important;
+}
+
+.text-initial {
+  text-transform: initial;
+}
+
+.place-center {
+  place-content: center;
+}
+
+.line-clamp-1 {
+  @include line-clamp(1);
+}
+
+.line-clamp-2 {
+  @include line-clamp(2);
+}
+
+.line-clamp-3 {
+  @include line-clamp(3);
+}
+
+.line-clamp-4 {
+  @include line-clamp(4);
+}
+
+.screenfix_right {
+  margin-right: calc((-100vw + 100%) / 2);
+}
+
+.screenfix_left {
+  margin-left: calc((-100vw + 100%) / 2);
+}

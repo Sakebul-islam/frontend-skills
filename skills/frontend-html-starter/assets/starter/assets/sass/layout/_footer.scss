@@ -1,0 +1,89 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/extend" as *;
+@use "../abstracts/mixins" as *;
+
+/*-----------------------------------------------------
+  Footer (house: footer.footer-one.section > __main / __bottom, .links-group columns)
+-----------------------------------------------------*/
+.footer-one {
+  background-color: var(--surface-color2);
+  color: var(--text-color2);
+
+  &__main-wrapper {
+    @extend %d-grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 2fr);
+    gap: 64px;
+    @include breakpoint(max-lg) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+    }
+  }
+
+  .main-info {
+    max-width: 360px;
+    .logo img {
+      height: 32px;
+      width: auto;
+      margin-bottom: 20px;
+    }
+    .info {
+      font-size: var(--fs-base);
+      line-height: 1.6;
+    }
+  }
+
+  .links-area {
+    @extend %d-grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    @include breakpoint(max-sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .links-group {
+    .link-title {
+      font-size: var(--fs-small);
+      font-weight: 500;
+      color: var(--text-color);
+      margin-bottom: 16px;
+    }
+    .link-list li + li {
+      margin-top: 10px;
+    }
+    .link-list a {
+      font-size: 15px;
+      color: var(--text-color2);
+      @include hover {
+        color: var(--text-color);
+      }
+    }
+  }
+
+  &__bottom {
+    border-top: 1px solid var(--line-color);
+    margin-top: 64px;
+    padding: 24px 0;
+    &-content {
+      @extend %d-flex, %item-center, %justify-between, %flex-wrap;
+      gap: 16px;
+      font-size: var(--fs-small);
+      color: var(--text-color3);
+    }
+    .socials {
+      @extend %d-flex;
+      gap: 8px;
+      a {
+        @extend %d-flex, %item-center, %justify-center;
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-xs);
+        color: var(--text-color2);
+        @include hover {
+          background-color: var(--surface-color);
+          color: var(--text-color);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+/*
+< --- ============================== --->
+                 Fonts
+< --- ============================== --- >
+  Next.js: fonts are loaded by next/font in src/app/layout.tsx, which sets
+  --ff-<fontname> on <html>. Do NOT @import Google Fonts here — that loads them twice.
+  Change the family in layout.tsx, then point the role aliases in _variables.scss at it.
+*/

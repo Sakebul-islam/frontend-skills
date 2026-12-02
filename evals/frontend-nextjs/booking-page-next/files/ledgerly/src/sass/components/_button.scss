@@ -1,0 +1,121 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/extend" as *;
+@use "../abstracts/mixins" as *;
+
+/*-----------------------------------------------------
+  Buttons
+  .common-btn        primary (accent fill)
+  .common-btn.v2     secondary (raised surface + hairline)
+  .common-btn.v3     ink (text-color fill) — strong on light pages
+  .common-btn.v4     light (for dark sections / dark variants)
+  Markup:
+  <a href="#" class="common-btn">
+    <span class="btn-text">Book a table</span>
+    <span class="btn-icon" aria-hidden="true">
+      <i class="fa-solid fa-arrow-right"></i><i class="fa-solid fa-arrow-right"></i>
+    </span>
+  </a>
+  Hover = surface step + dual-icon swap (house micro-interaction). No gradients, no glow.
+-----------------------------------------------------*/
+.common-btn {
+  @extend %d-inline-flex, %item-center, %p-relative;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: var(--btn-radius);
+  background-color: var(--accent-color);
+  color: var(--on-accent-color);
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: $transition-2;
+  cursor: pointer;
+
+  .btn-text {
+    @extend %d-inline-block, %p-relative;
+  }
+
+  .btn-icon {
+    @extend %p-relative, %of-hidden;
+    display: inline-grid;
+    width: 16px;
+    height: 16px;
+    font-size: 14px;
+    > * {
+      grid-area: 1 / 1;
+      @extend %d-flex, %item-center, %justify-center;
+      transition: transform 0.35s var(--ease-out);
+      &:last-child {
+        @include transform(translateX(-140%));
+      }
+    }
+  }
+
+  @include hover {
+    background-color: rgba(var(--accent-color-rgb), 0.88);
+    .btn-icon > :first-child {
+      @include transform(translateX(140%));
+    }
+    .btn-icon > :last-child {
+      @include transform(translateX(0));
+    }
+  }
+  &:active {
+    @include transform(scale(0.97));
+  }
+
+  &.v2 {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border-color: var(--line-color-strong);
+    @include hover {
+      background-color: var(--surface-color2);
+    }
+  }
+
+  &.v3 {
+    background-color: var(--text-color);
+    color: var(--background-color);
+    @include hover {
+      background-color: rgba(var(--text-color-rgb), 0.86);
+    }
+  }
+
+  &.v4 {
+    background-color: var(--color-white);
+    color: var(--color-black);
+    @include hover {
+      background-color: rgba(var(--color-white-rgb), 0.86);
+    }
+  }
+
+  &.btn-sm {
+    min-height: 36px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+
+  &:disabled,
+  &.is-busy {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+
+// Quiet text link with an underline that draws on hover
+.text-link {
+  @extend %d-inline-flex, %item-center;
+  gap: 8px;
+  color: var(--text-color);
+  font-weight: 500;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s var(--ease-out), color 0.2s var(--ease-out);
+  @include hover {
+    background-size: 100% 1px;
+  }
+}

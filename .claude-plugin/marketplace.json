@@ -1,0 +1,12 @@
+{
+  "name": "frontend-skills",
+  "description": "HTML and Next.js template skills: starters, build rules, documentation",
+  "owner": { "name": "Sakebul Islam", "url": "https://github.com/Sakebul-islam" },
+  "plugins": [
+    {
+      "name": "frontend-skills",
+      "source": "./",
+      "description": "Skills for animated, multi-demo HTML and Next.js website templates"
+    }
+  ]
+}

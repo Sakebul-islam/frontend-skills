@@ -1,0 +1,175 @@
+@use "sass:color";
+@use "sass:list";
+@use "mixins" as *;
+// -----------------------------------------------------------------------------
+// This file contains all application-wide Sass variables.
+// -----------------------------------------------------------------------------
+//
+// Ember & Oak - Wood-fire Neighbourhood Restaurant HTML Template
+//
+// Options (asked once per project, keep on every page)
+//   Bootstrap : no  -> vendors/bootstrap-lite enabled in style.scss (same grid/utility class names)
+//   Icons     : Remix Icon (remixicon, <i class="ri-NAME-line" aria-hidden="true"></i>)
+//               chrome icons (menu, close, arrows, socials) stay inline SVG from the starter
+//
+// Direction (home one)
+//   Product   : A wood-fire neighbourhood restaurant that cooks seasonal plates over an oak hearth and takes table bookings online
+//   Character : warm, smoky, unhurried
+//   World     : split oak logs, charred wood, cast iron, ember light, unbleached linen, the chalkboard of tonight's specials
+//   Moments   : the hero photo of the hearth with a plate coming off the fire; the "tonight from the fire" menu card
+//   Signature : the ember tick - a short 16x4 accent bar, like the glowing end of a log, before every sub-title
+//
+// Ramp: warm light, tinted toward oak and linen. Accent: ember (#b4471c, white text 5.4:1).
+// Type: Fraunces (headings, 400/500) + Figtree (interface/body).
+
+// --------------------------------------------------
+// Tokens
+// --------------------------------------------------
+
+:root {
+  // Font families (house convention: named after the font)
+  --ff-figtree: "Figtree", sans-serif;
+  --ff-fraunces: "Fraunces", serif;
+  --ff-remixicon: "remixicon";
+
+  // Font roles — change these when the direction picks other families
+  --ff-body: var(--ff-figtree);
+  --ff-heading: var(--ff-fraunces);
+  --ff-display: var(--ff-fraunces);
+
+  // Neutral ramp (one ramp, tinted toward the world)
+  --background-color: #f6f1e9;
+  --background-color-rgb: 246, 241, 233;
+  --surface-color: #fcf9f4;
+  --surface-color-rgb: 252, 249, 244;
+  --surface-color2: #ece3d5;
+  --surface-color2-rgb: 236, 227, 213;
+
+  // Three text roles only
+  --text-color: #201a15;
+  --text-color-rgb: 32, 26, 21;
+  --text-color2: #5d5247;
+  --text-color2-rgb: 93, 82, 71;
+  --text-color3: #776b5f;
+  --text-color3-rgb: 119, 107, 95;
+
+  // Hairline
+  --line-color: rgba(var(--text-color-rgb), 0.08);
+  --line-color-strong: rgba(var(--text-color-rgb), 0.14);
+
+  // One accent (text on it must reach 4.5:1)
+  --accent-color: #b4471c; // ember
+  --accent-color-rgb: 180, 71, 28;
+  --accent-ink-color: #9a3a15; // accent used as text/ink on light surfaces (6.2:1 on the page)
+  --accent-ink-color-rgb: 154, 58, 21;
+  --on-accent-color: #ffffff;
+
+  // Fixed colors
+  --color-white: #ffffff;
+  --color-white-rgb: 255, 255, 255;
+  --color-black: #14110e; // charred oak
+  --color-black-rgb: 20, 17, 14;
+
+  // Semantic (toned to sit inside the palette)
+  --positive-color: #16a34a;
+  --negative-color: #dc2626;
+
+  // Radius (nested: inner = outer - padding, never below 4)
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --btn-radius: 10px;
+
+  // Depth (neutral only — never colored shadows or glows)
+  --shadow-sm: 0 1px 2px rgba(var(--color-black-rgb), 0.05);
+  --shadow-md: 0 12px 32px rgba(var(--color-black-rgb), 0.06);
+
+  // Motion (one easing family for the whole template)
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 480ms;
+
+  // Container width and gutter variables
+  --container: 1296px;
+  --container-small: 1200px;
+  --medium-container: 1600px;
+  --large-container: 1760px;
+  --extra-large-container: 1824px;
+  --container-gutters: 24px;
+  --container-padding-left: calc(var(--container-gutters) / 2);
+  --container-padding-right: calc(var(--container-gutters) / 2);
+
+  // Type scale
+  --fs-base: 16px;
+  --fs-h1: 76px;
+  --fs-h2: 52px;
+  --fs-h3: 36px;
+  --fs-h4: 28px;
+  --fs-h5: 22px;
+  --fs-h6: 18px;
+  --fs-lead: 20px;
+  --fs-small: 14px;
+  --fs-meta: 13px;
+  --lh-body: 1.6;
+  --lh-heading: 1.08;
+
+  @include breakpoint(max-xl) {
+    --fs-h1: 64px;
+    --fs-h2: 46px;
+    --fs-h3: 32px;
+  }
+  @include breakpoint(max-lg) {
+    --fs-h1: 54px;
+    --fs-h2: 40px;
+    --fs-h3: 30px;
+    --fs-h4: 24px;
+    --fs-lead: 18px;
+  }
+  @include breakpoint(max-md) {
+    --fs-h1: 44px;
+    --fs-h2: 34px;
+    --fs-h3: 26px;
+    --fs-h4: 22px;
+    --fs-h5: 20px;
+  }
+  @include breakpoint(max-sm) {
+    --fs-h1: 38px;
+    --fs-h2: 30px;
+  }
+}
+
+// --------------------------------------------------
+// Per-variant palettes (house convention: scoped by <body> class).
+// Each home variant gets its own direction, so override the ramp/accent here.
+// --------------------------------------------------
+// .home-two {
+//   --background-color: #0b0d14;  --background-color-rgb: 11, 13, 20;
+//   --surface-color: #11141c;     --surface-color-rgb: 17, 20, 28;
+//   --surface-color2: #1a1e28;    --surface-color2-rgb: 26, 30, 40;
+//   --text-color: #eef0f5;        --text-color-rgb: 238, 240, 245;
+//   --text-color2: #a3a9b8;       --text-color2-rgb: 163, 169, 184;
+//   --text-color3: #7a8296;       --text-color3-rgb: 122, 130, 150;
+//   --accent-color: #3d8bfd;      --accent-color-rgb: 61, 139, 253;
+//   --accent-ink-color: #7fb0ff;  --on-accent-color: #0b0d14;
+// }
+
+// --------------------------------------------------
+// Transitions (house names; named properties — never `all`)
+// --------------------------------------------------
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+$transition-props: color, background-color, border-color, opacity, transform;
+
+@function named-transition($duration) {
+  $list: ();
+  @each $prop in $transition-props {
+    $list: list.append($list, $prop $duration $ease, $separator: comma);
+  }
+  @return $list;
+}
+
+$transition-2: named-transition(0.2s);
+$transition-3: named-transition(0.3s);
+$transition-5: named-transition(0.5s);
+$transition: $transition-3;
