@@ -35,6 +35,9 @@ A **skill** is a folder of instructions an AI agent reads before it works. Insta
 skills once, then just ask your agent things like *"Create a new restaurant website template"*.
 The agent follows the rules, starters and scripts in here instead of guessing.
 
+Works with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Command Code and
+any other agent that reads `SKILL.md`. If it saves you time, a star helps other developers find it.
+
 ## Install
 
 **You need:** [Node.js](https://nodejs.org) 22 or newer. Open a terminal and paste one command.
